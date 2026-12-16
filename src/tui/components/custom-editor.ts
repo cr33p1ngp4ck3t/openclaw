@@ -7,6 +7,7 @@ const KITTY_MODIFIERS = {
 };
 const LOCK_MODIFIER_MASK = 64 + 128;
 const SHORTCUT_HANDLERS = [
+  [Key.ctrl("k"), "onCtrlK"],
   [Key.ctrl("l"), "onCtrlL"],
   [Key.ctrl("o"), "onCtrlO"],
   [Key.ctrl("p"), "onCtrlP"],
@@ -51,6 +52,7 @@ export class CustomEditor extends Editor {
   onCtrlC?: () => void;
   onCtrlD?: () => void;
   onCtrlG?: () => void;
+  onCtrlK?: () => void;
   onCtrlL?: () => void;
   onCtrlO?: () => void;
   onCtrlP?: () => void;
