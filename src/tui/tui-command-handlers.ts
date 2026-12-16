@@ -353,6 +353,22 @@ export function createCommandHandlers(context: CommandHandlerContext) {
     selector.onCancel?.();
   };
 
+  const openCommandPalette = () => {
+    const picker = beginSelector();
+    const selector = createSearchableSelectList(
+      [
+        { value: "sessions", label: "Switch session", description: "Search recent conversations" },
+        { value: "new", label: "New session", description: "Start an isolated conversation" },
+        { value: "agents", label: "Switch agent", description: "Choose an agent" },
+        { value: "models", label: "Choose model", description: "Select the session model" },
+        { value: "settings", label: "Settings", description: "Adjust TUI display options" },
+        { value: "help", label: "Help", description: "Show commands and shortcuts" },
+      ],
+      9,
+    );
+    openSelector(selector, (command) => handleCommand(`/${command}`), picker);
+  };
+
   const openSettings = () => {
     const request = beginPickerRequest();
     const settings = createTuiSettingsList(
@@ -992,5 +1008,6 @@ export function createCommandHandlers(context: CommandHandlerContext) {
     openModelSelector,
     openAgentSelector,
     openSessionSelector,
+    openCommandPalette,
   };
 }

@@ -1265,6 +1265,7 @@ async function runTuiUnlocked(
     openModelSelector,
     openAgentSelector,
     openSessionSelector,
+    openCommandPalette,
   } = createCommandHandlers({
     client,
     chatLog,
@@ -1397,6 +1398,7 @@ async function runTuiUnlocked(
       tui.requestRender();
     };
     editor.onCtrlL = openModelSelector;
+    editor.onCtrlK = openCommandPalette;
     editor.onCtrlG = () => {
       void openAgentSelector();
     };

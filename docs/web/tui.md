@@ -140,6 +140,7 @@ prompt, never in the composer.
 - Esc: collapse an open question prompt, or abort the active run from the composer. When connected to a Gateway, Esc also stops the subagents that run started; if subagents from earlier turns are still running, the chat log says how many, and `/stop` stops them
 - Ctrl+C: clear input and show an exit hint in the chat log (press twice to exit); the active run status stays visible
 - Ctrl+D: exit
+- Ctrl+K: open the searchable command palette
 - Ctrl+L: model picker
 - Ctrl+G: agent picker
 - Ctrl+P: session picker
